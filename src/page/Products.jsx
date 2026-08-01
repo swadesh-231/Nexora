@@ -30,15 +30,15 @@ export default function Products() {
     active === "All" ? products : products.filter((p) => p.category === active);
 
   return (
-    <section className="bg-white">
+    <section className="bg-white dark:bg-neutral-950">
       <div className="mx-auto max-w-7xl px-6 py-20">
         {/* Heading */}
         <div className="text-center">
-          <h1 className="text-balance text-4xl font-medium tracking-tight text-black sm:text-5xl">
+          <h1 className="text-balance text-4xl font-medium tracking-tight text-black dark:text-white sm:text-5xl">
             Products
           </h1>
 
-          <p className="mx-auto mt-5 max-w-lg text-balance text-base leading-relaxed text-gray-600">
+          <p className="mx-auto mt-5 max-w-lg text-balance text-base leading-relaxed text-gray-600 dark:text-gray-400">
             Browse our catalogue — {products.length} products, fresh from the
             store and ready to ship.
           </p>
@@ -46,7 +46,7 @@ export default function Products() {
 
         {/* Loading */}
         {loading && (
-          <p className="mt-16 text-center text-sm text-gray-500">
+          <p className="mt-16 text-center text-sm text-gray-500 dark:text-gray-400">
             Loading products...
           </p>
         )}
@@ -66,8 +66,8 @@ export default function Products() {
                   onClick={() => setActive(category)}
                   className={`rounded-full border px-4 py-2 text-sm font-medium capitalize transition ${
                     active === category
-                      ? "border-black bg-black text-white"
-                      : "border-gray-200 text-gray-600 hover:border-black hover:text-black"
+                      ? "border-black dark:border-white bg-black dark:bg-white text-white dark:text-black"
+                      : "border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
                   }`}
                 >
                   {category}
@@ -76,13 +76,12 @@ export default function Products() {
             </div>
 
             {/* Cards */}
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   id={product.id}
                   title={product.title}
-                  description={product.description}
                   category={product.category}
                   price={product.price}
                   discountPercentage={product.discountPercentage}

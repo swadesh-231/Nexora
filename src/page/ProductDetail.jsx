@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, Star } from "lucide-react";
 import axios from "axios";
+import { useCart } from "../context/CartContext";
 
 export default function ProductDetail() {
   const { id } = useParams();
+  const { addToCart } = useCart();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -33,21 +35,21 @@ export default function ProductDetail() {
 
   if (loading) {
     return (
-      <section className="bg-white">
-        <p className="py-32 text-center text-sm text-gray-500">Loading...</p>
+      <section className="bg-white dark:bg-neutral-950">
+        <p className="py-32 text-center text-sm text-gray-500 dark:text-gray-400">Loading...</p>
       </section>
     );
   }
 
   if (error) {
     return (
-      <section className="bg-white">
+      <section className="bg-white dark:bg-neutral-950">
         <div className="py-32 text-center">
           <p className="text-sm text-red-500">{error}</p>
 
           <Link
             to="/products"
-            className="mt-6 inline-block rounded-full bg-black px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+            className="mt-6 inline-block rounded-full bg-black dark:bg-white px-6 py-2.5 text-sm font-semibold text-white dark:text-black transition hover:bg-gray-800 dark:hover:bg-gray-200"
           >
             Back to Products
           </Link>
@@ -59,12 +61,12 @@ export default function ProductDetail() {
   const oldPrice = product.price / (1 - product.discountPercentage / 100);
 
   return (
-    <section className="bg-white">
+    <section className="bg-white dark:bg-neutral-950">
       <div className="mx-auto max-w-7xl px-6 py-16">
         {/* Back */}
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-black"
+          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 transition hover:text-black dark:hover:text-white"
         >
           <ArrowLeft size={16} />
           Back to Products
@@ -73,7 +75,7 @@ export default function ProductDetail() {
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           {/* Gallery */}
           <div>
-            <div className="aspect-square rounded-2xl border border-gray-200 bg-gray-50">
+            <div className="aspect-square rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-neutral-900">
               <img
                 src={mainImage}
                 alt={product.title}
@@ -87,10 +89,10 @@ export default function ProductDetail() {
                   <button
                     key={image}
                     onClick={() => setMainImage(image)}
-                    className={`h-20 w-20 rounded-xl border bg-gray-50 p-2 transition ${
+                    className={`h-20 w-20 rounded-xl border bg-gray-50 dark:bg-neutral-900 p-2 transition ${
                       mainImage === image
-                        ? "border-black"
-                        : "border-gray-200 hover:border-gray-400"
+                        ? "border-black dark:border-white"
+                        : "border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600"
                     }`}
                   >
                     <img
@@ -105,15 +107,15 @@ export default function ProductDetail() {
 
           {/* Info */}
           <div>
-            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium capitalize text-gray-700">
+            <span className="rounded-full bg-gray-100 dark:bg-neutral-800 px-3 py-1 text-xs font-medium capitalize text-gray-700 dark:text-gray-300">
               {product.category}
             </span>
 
-            <h1 className="mt-5 text-4xl font-medium tracking-tight text-black">
+            <h1 className="mt-5 text-4xl font-medium tracking-tight text-black dark:text-white">
               {product.title}
             </h1>
 
-            <div className="mt-4 flex items-center gap-4 text-sm text-gray-600">
+            <div className="mt-4 flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
               <span className="flex items-center gap-1.5">
                 <Star size={15} className="fill-amber-400 text-amber-400" />
                 {product.rating}
@@ -128,56 +130,60 @@ export default function ProductDetail() {
 
             {/* Price */}
             <div className="mt-8 flex items-baseline gap-3">
-              <span className="text-3xl font-semibold text-black">
+              <span className="text-3xl font-semibold text-black dark:text-white">
                 ${product.price.toFixed(2)}
               </span>
 
-              <span className="text-lg text-gray-400 line-through">
+              <span className="text-lg text-gray-400 dark:text-gray-500 line-through">
                 ${oldPrice.toFixed(2)}
               </span>
 
-              <span className="rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
+              <span className="rounded-full bg-black dark:bg-white px-3 py-1 text-xs font-medium text-white dark:text-black">
                 -{Math.round(product.discountPercentage)}%
               </span>
             </div>
 
-            <p className="mt-6 text-base leading-relaxed text-gray-600">
+            <p className="mt-6 text-base leading-relaxed text-gray-600 dark:text-gray-400">
               {product.description}
             </p>
 
-            <button className="mt-8 w-full rounded-full bg-black px-8 py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-gray-800">
-              ADD TO CART
+            <button
+              onClick={() => addToCart(product)}
+              disabled={product.stock === 0}
+              className="mt-8 w-full rounded-full bg-black dark:bg-white px-8 py-4 text-sm font-semibold tracking-wide text-white dark:text-black transition hover:bg-gray-800 dark:hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-300 dark:disabled:bg-neutral-700"
+            >
+              {product.stock === 0 ? "OUT OF STOCK" : "ADD TO CART"}
             </button>
 
             {/* Details */}
-            <dl className="mt-10 divide-y divide-gray-100 border-t border-gray-100 text-sm">
+            <dl className="mt-10 divide-y divide-gray-100 dark:divide-gray-800 border-t border-gray-100 dark:border-gray-800 text-sm">
               <div className="flex justify-between py-3">
-                <dt className="text-gray-500">SKU</dt>
-                <dd className="font-medium text-black">{product.sku}</dd>
+                <dt className="text-gray-500 dark:text-gray-400">SKU</dt>
+                <dd className="font-medium text-black dark:text-white">{product.sku}</dd>
               </div>
 
               <div className="flex justify-between py-3">
-                <dt className="text-gray-500">Stock</dt>
-                <dd className="font-medium text-black">{product.stock}</dd>
+                <dt className="text-gray-500 dark:text-gray-400">Stock</dt>
+                <dd className="font-medium text-black dark:text-white">{product.stock}</dd>
               </div>
 
               <div className="flex justify-between py-3">
-                <dt className="text-gray-500">Warranty</dt>
-                <dd className="font-medium text-black">
+                <dt className="text-gray-500 dark:text-gray-400">Warranty</dt>
+                <dd className="font-medium text-black dark:text-white">
                   {product.warrantyInformation}
                 </dd>
               </div>
 
               <div className="flex justify-between py-3">
-                <dt className="text-gray-500">Shipping</dt>
-                <dd className="font-medium text-black">
+                <dt className="text-gray-500 dark:text-gray-400">Shipping</dt>
+                <dd className="font-medium text-black dark:text-white">
                   {product.shippingInformation}
                 </dd>
               </div>
 
               <div className="flex justify-between py-3">
-                <dt className="text-gray-500">Returns</dt>
-                <dd className="font-medium text-black">
+                <dt className="text-gray-500 dark:text-gray-400">Returns</dt>
+                <dd className="font-medium text-black dark:text-white">
                   {product.returnPolicy}
                 </dd>
               </div>
@@ -187,7 +193,7 @@ export default function ProductDetail() {
 
         {/* Reviews */}
         <div className="mt-20">
-          <h2 className="text-2xl font-medium tracking-tight text-black">
+          <h2 className="text-2xl font-medium tracking-tight text-black dark:text-white">
             Reviews ({product.reviews.length})
           </h2>
 
@@ -195,7 +201,7 @@ export default function ProductDetail() {
             {product.reviews.map((review) => (
               <article
                 key={review.date + review.reviewerEmail}
-                className="rounded-2xl border border-gray-200 p-6"
+                className="rounded-2xl border border-gray-200 dark:border-gray-800 p-6"
               >
                 <div className="flex items-center gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -205,17 +211,17 @@ export default function ProductDetail() {
                       className={
                         i < review.rating
                           ? "fill-amber-400 text-amber-400"
-                          : "text-gray-300"
+                          : "text-gray-300 dark:text-gray-600"
                       }
                     />
                   ))}
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-gray-600">
+                <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                   {review.comment}
                 </p>
 
-                <p className="mt-5 border-t border-gray-100 pt-4 text-xs font-medium text-black">
+                <p className="mt-5 border-t border-gray-100 dark:border-gray-800 pt-4 text-xs font-medium text-black dark:text-white">
                   {review.reviewerName}
                 </p>
               </article>

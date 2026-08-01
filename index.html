@@ -9,6 +9,19 @@
       content="Flux — we design, develop, and deliver high-performing web and mobile solutions that turn ideas into impact."
     />
     <title>Nexora</title>
+
+    <!-- Runs before React mounts so dark mode doesn't flash white on load.
+         Must stay in sync with ThemeProvider's getInitialTheme(). -->
+    <script>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

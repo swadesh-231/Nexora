@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Tailwind v4 defaults dark: to the OS setting. This switches it to a
+   .dark class on <html>, which ThemeProvider toggles. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* The sticky navbar is translucent, so it composites against the page
+     canvas. Without a background here that canvas is the browser default
+     (white), which washes the bar out to grey in dark mode.
+     color-scheme also darkens scrollbars and native form controls. */
+  html {
+    background-color: var(--color-white);
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: var(--color-neutral-950);
+    color-scheme: dark;
+  }
+}

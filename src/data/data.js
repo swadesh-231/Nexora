@@ -180,3 +180,99 @@ export const docs = [
     readTime: "7 min",
   },
 ];
+
+export const plans = [
+  {
+    id: 1,
+    name: "Starter",
+    tagline: "For side projects and learning.",
+    monthly: 0,
+    yearly: 0,
+    featured: false,
+    cta: "Start Building",
+    features: [
+      "1 project",
+      "Community support",
+      "Basic analytics",
+      "1 GB bandwidth",
+    ],
+  },
+  {
+    id: 2,
+    name: "Pro",
+    tagline: "For freelancers shipping real products.",
+    monthly: 24,
+    yearly: 19,
+    featured: true,
+    cta: "Choose Pro",
+    features: [
+      "Unlimited projects",
+      "Priority email support",
+      "Advanced analytics",
+      "100 GB bandwidth",
+      "Custom domains",
+      "Team collaboration",
+    ],
+  },
+  {
+    id: 3,
+    name: "Enterprise",
+    tagline: "For teams that need control and scale.",
+    monthly: 79,
+    yearly: 64,
+    featured: false,
+    cta: "Talk to Sales",
+    features: [
+      "Everything in Pro",
+      "Dedicated support manager",
+      "SSO and audit logs",
+      "Unlimited bandwidth",
+      "99.9% uptime SLA",
+    ],
+  },
+];
+
+export const features = [
+  {
+    id: 1,
+    icon: "Zap",
+    title: "Ship in minutes",
+    description:
+      "Scaffold, build, and deploy without touching a config file. Sensible defaults all the way down.",
+  },
+  {
+    id: 2,
+    icon: "Layers",
+    title: "Composable by default",
+    description:
+      "Small pieces that snap together. Swap any layer without rewriting the ones around it.",
+  },
+  {
+    id: 3,
+    icon: "ShieldCheck",
+    title: "Secure out of the box",
+    description:
+      "Auth, rate limiting, and audit logging wired up before you write your first route.",
+  },
+  {
+    id: 4,
+    icon: "Gauge",
+    title: "Fast where it counts",
+    description:
+      "Edge rendering and smart caching keep response times low as your traffic grows.",
+  },
+  {
+    id: 5,
+    icon: "Puzzle",
+    title: "Integrations that fit",
+    description:
+      "Drop in payments, analytics, or email with a single command and no glue code.",
+  },
+  {
+    id: 6,
+    icon: "LineChart",
+    title: "Insight included",
+    description:
+      "Track usage, errors, and performance from the same dashboard you deploy from.",
+  },
+];
